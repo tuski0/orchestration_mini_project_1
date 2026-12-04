@@ -1,3 +1,4 @@
+# 소스가 아니라 실행·빌드 과정에서 생기는 파일은 Git에 넣지 않는다.
 # Python-generated files
 __pycache__/
 *.py[oc]
@@ -8,3 +9,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local credentials
+.env
+.env.*
+# 실제 값이 없는 예시 파일은 실행 안내에 필요하므로 추적을 허용한다.
+!.env.example

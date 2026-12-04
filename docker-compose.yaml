@@ -1,0 +1,18 @@
+# 로컬 개발용 PostgreSQL 컨테이너와 데이터 저장 위치를 정의한다.
+services:
+  db:
+    image: postgres:17
+    # 첫 초기화에 쓸 사용자, 비밀번호, DB 이름이다. 비밀번호는 .env에서 가져온다.
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: voicemail
+    # 맥의 5432 포트를 컨테이너의 5432 포트에 연결한다. 외부에서는 접근하지 못한다.
+    ports:
+      - "127.0.0.1:5432:5432"
+    # 컨테이너를 다시 만들어도 DB 데이터는 이름이 붙은 볼륨에 남는다.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

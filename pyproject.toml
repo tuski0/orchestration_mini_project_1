@@ -1,3 +1,4 @@
+# 프로젝트 이름, 지원 파이썬 버전, 실행에 필요한 패키지를 관리한다.
 [project]
 name = "orchestration-mini-project-1"
 version = "0.1.0"
@@ -8,17 +9,31 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "fastapi>=0.165.1",
+    "jinja2>=3.1.6",
     "langchain>=1.5.2",
     "langchain-core>=1.8.5",
     "langchain-google-genai>=4.5.4",
     "langchain-openai>=1.8.5",
     "langgraph>=1.2.25",
+    "langgraph-checkpoint-postgres>=3.2.1",
+    "psycopg[binary]>=3.3.9",
     "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.9",
+    "uvicorn>=0.55.0",
 ]
 
+# uv run orchestration-mini-project-1을 패키지의 main()과 연결한다.
 [project.scripts]
 orchestration-mini-project-1 = "orchestration_mini_project_1:main"
 
+# uv가 이 프로젝트를 설치 가능한 패키지로 만드는 방식이다.
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
+
+# 테스트에만 필요한 의존성을 실행용 패키지와 분리한다.
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+]
